@@ -1,0 +1,36 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+# videos, captions, frames, PDFs
+*.mp4
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.mov
+*.vtt
+*.srt
+*.jpg
+*.jpeg
+*.png
+*.pdf
+# output, checkpoints, temporary files, logs
+downloads/
+work/
+work-old-*/
+previous-*/
+Lecture PDFs/
+output/
+source.json
+*.lock
+*.tmp
+*.part
+*.log
+# credentials
+.env
+*.env
+cookies*
+*.pem
+*.key
