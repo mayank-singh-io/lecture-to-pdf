@@ -25,6 +25,25 @@ after asking. If you use it, you can skip the manual setup below.
 
 The first run needs internet to install things. An hour of video takes very roughly 5 to 10 minutes on a laptop.
 
+## How it works
+
+```mermaid
+flowchart TD
+    Y["YouTube link<br/>video or playlist"] --> YD["Download video and<br/>uploaded captions (yt-dlp)"]
+    L["Folder of videos<br/>on your computer"] --> LM["Match each video to its<br/>.vtt or .srt file"]
+    YD --> F["Sample one frame per second<br/>(FFmpeg)"]
+    LM --> F
+    F --> S["Choose screenshots<br/>drop repeats, lecturer-only and plain frames"]
+    S --> O["Read screen text (Tesseract)<br/>saved in work folder, not printed"]
+    O --> P["Build PDF<br/>screenshots with timestamped captions"]
+    P --> V{"Images and captions<br/>check out?"}
+    V -- Yes --> OK["PDF appears in your<br/>output folder"]
+    V -- No --> X["Not published<br/>retried, then reported"]
+```
+
+Each finished step is saved, so a stopped run can continue. A video without usable captions is reported and
+gets no PDF.
+
 ## What you need
 
 | Program | Version | Used for | Manual install |
